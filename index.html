@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Controle de Frete</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#020617;
+    --card:#0f172a;
+    --line:#1e293b;
+    --text:#f8fafc;
+    --sub:#94a3b8;
+    --blue:#2563eb;
+    --blue2:#3b82f6;
+    --green:#10b981;
+    --red:#ef4444;
+}
+
+body{
+
+    font-family:'Inter',sans-serif;
+
+    background:
+    linear-gradient(rgba(2,6,23,.92),rgba(2,6,23,.97)),
+    url('https://images.unsplash.com/photo-1501706362039-c6e08d7d4c6b?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    padding:14px;
+}
+
+.container{
+
+    width:100%;
+    max-width:1500px;
+
+    margin:auto;
+
+    background:rgba(15,23,42,.94);
+
+    border:1px solid rgba(255,255,255,.06);
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    backdrop-filter:blur(16px);
+
+    box-shadow:0 15px 40px rgba(0,0,0,.55);
+}
+
+/* HEADER */
+
+.header{
+
+    padding:22px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:18px;
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(37,99,235,.22),
+    rgba(15,23,42,.95)
+    );
+
+    border-bottom:
+    1px solid rgba(255,255,255,.06);
+}
+
+.header-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+}
+
+.logo{
+
+    width:62px;
+    height:62px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:30px;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--blue2),
+    var(--blue)
+    );
+
+    box-shadow:
+    0 10px 25px rgba(37,99,235,.35);
+}
+
+.title h1{
+
+    font-size:28px;
+    font-weight:800;
+}
+
+.title p{
+
+    color:var(--sub);
+
+    margin-top:4px;
+
+    font-size:14px;
+}
+
+.date-box{
+
+    background:rgba(255,255,255,.05);
+
+    border:
+    1px solid rgba(255,255,255,.06);
+
+    padding:14px 18px;
+
+    border-radius:14px;
+
+    color:#e2e8f0;
+
+    font-size:14px;
+
+    font-weight:600;
+}
+
+/* INFO */
+
+.info{
+
+    padding:18px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:14px;
+}
+
+.info-card{
+
+    background:
+    linear-gradient(
+    180deg,
+    #111827,
+    #0f172a
+    );
+
+    border:
+    1px solid rgba(255,255,255,.05);
+
+    border-radius:18px;
+
+    padding:18px;
+}
+
+.info-label{
+
+    color:var(--sub);
+
+    font-size:13px;
+}
+
+.info-value{
+
+    margin-top:10px;
+
+    font-size:28px;
+
+    font-weight:800;
+}
+
+/* TABELA */
+
+.table-wrapper{
+
+    overflow:auto;
+
+    -webkit-overflow-scrolling:touch;
+
+    padding:0 18px 18px 18px;
+}
+
+table{
+
+    width:100%;
+
+    min-width:1200px;
+
+    border-collapse:collapse;
+}
+
+thead{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:20;
+}
+
+thead th{
+
+    background:#111827;
+
+    color:#cbd5e1;
+
+    padding:14px 10px;
+
+    text-transform:uppercase;
+
+    font-size:11px;
+
+    letter-spacing:.7px;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.08);
+
+    white-space:nowrap;
+}
+
+tbody tr:hover{
+
+    background:rgba(255,255,255,.03);
+}
+
+tbody td{
+
+    padding:6px;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.04);
+}
+
+.produto-col{
+    min-width:140px;
+}
+
+.local-col{
+    min-width:220px;
+}
+
+input,
+select{
+
+    width:100%;
+
+    background:#020617;
+
+    border:1px solid #1e293b;
+
+    color:white;
+
+    border-radius:12px;
+
+    padding:12px;
+
+    font-size:13px;
+
+    font-weight:500;
+
+    transition:.2s;
+}
+
+input::placeholder{
+
+    color:#64748b;
+}
+
+input:focus,
+select:focus{
+
+    outline:none;
+
+    border-color:var(--blue2);
+
+    box-shadow:
+    0 0 0 4px rgba(59,130,246,.18);
+}
+
+.total{
+
+    background:#052e16 !important;
+
+    color:#4ade80 !important;
+
+    font-weight:700;
+
+    text-align:center;
+}
+
+/* FOOTER */
+
+.footer{
+
+    padding:22px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    border-top:
+    1px solid rgba(255,255,255,.05);
+
+    background:rgba(0,0,0,.18);
+}
+
+.total-box{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.total-label{
+
+    color:var(--sub);
+
+    font-size:13px;
+}
+
+.total-geral{
+
+    font-size:40px;
+
+    font-weight:800;
+
+    color:#4ade80;
+
+    margin-top:4px;
+}
+
+.buttons{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+button{
+
+    border:none;
+
+    padding:14px 18px;
+
+    border-radius:14px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:white;
+
+    cursor:pointer;
+
+    min-width:140px;
+
+    transition:.2s;
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+}
+
+.btn-add{
+
+    background:
+    linear-gradient(
+    135deg,
+    #10b981,
+    #059669
+    );
+}
+
+.btn-remove{
+
+    background:
+    linear-gradient(
+    135deg,
+    #ef4444,
+    #dc2626
+    );
+}
+
+.btn-clear{
+
+    background:
+    linear-gradient(
+    135deg,
+    #475569,
+    #334155
+    );
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    body{
+        padding:0;
+    }
+
+    .container{
+
+        border-radius:0;
+
+        min-height:100vh;
+    }
+
+    .header{
+
+        padding:16px;
+
+        gap:14px;
+    }
+
+    .header-left{
+        width:100%;
+    }
+
+    .logo{
+
+        width:52px;
+        height:52px;
+
+        font-size:24px;
+
+        border-radius:14px;
+    }
+
+    .title h1{
+        font-size:22px;
+    }
+
+    .title p{
+        font-size:12px;
+    }
+
+    .date-box{
+
+        width:100%;
+
+        text-align:center;
+
+        padding:12px;
+
+        font-size:12px;
+    }
+
+    .info{
+
+        grid-template-columns:1fr;
+
+        padding:12px;
+
+        gap:10px;
+    }
+
+    .info-card{
+
+        padding:14px;
+
+        border-radius:14px;
+    }
+
+    .info-value{
+        font-size:22px;
+    }
+
+    .table-wrapper{
+
+        padding:0 8px 12px 8px;
+    }
+
+    table{
+        min-width:1200px;
+    }
+
+    thead th{
+
+        font-size:10px;
+
+        padding:12px 8px;
+    }
+
+    tbody td{
+        padding:4px;
+    }
+
+    input,
+    select{
+
+        padding:13px 10px;
+
+        font-size:13px;
+
+        border-radius:10px;
+    }
+
+    .footer{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+        padding:16px;
+    }
+
+    .total-box{
+
+        width:100%;
+
+        text-align:center;
+    }
+
+    .total-geral{
+        font-size:32px;
+    }
+
+    .buttons{
+
+        display:grid;
+
+        grid-template-columns:1fr 1fr;
+
+        gap:10px;
+    }
+
+    button{
+
+        width:100%;
+
+        min-width:unset;
+
+        padding:15px;
+
+        border-radius:12px;
+
+        font-size:13px;
+    }
+}
+
+@media(max-width:480px){
+
+    .buttons{
+        grid-template-columns:1fr;
+    }
+
+    .total-geral{
+        font-size:28px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="header-left">
+
+            <div class="logo">🚛</div>
+
+            <div class="title">
+
+                <h1>Controle de Frete</h1>
+
+                <p>Alexandre Carvalho</p>
+
+            </div>
+
+        </div>
+
+        <div class="date-box"
+        id="dataAtual"></div>
+
+    </div>
+
+    <!-- INFO -->
+
+    <div class="info">
+
+        <div class="info-card">
+
+            <div class="info-label">
+                Viagens
+            </div>
+
+            <div class="info-value"
+            id="totalRegistros">
+                0
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="info-label">
+                Sistema
+            </div>
+
+            <div class="info-value"
+            style="font-size:22px;">
+                Online
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TABELA -->
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Data</th>
+
+                    <th class="produto-col">
+                        Produto
+                    </th>
+
+                    <th>Município</th>
+
+                    <th class="local-col">
+                        Local
+                    </th>
+
+                    <th>Peso (Ton)</th>
+
+                    <th>Valor/Ton</th>
+
+                    <th>Total</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="corpoTabela"></tbody>
+
+        </table>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        <div class="total-box">
+
+            <div class="total-label">
+                Total Geral
+            </div>
+
+            <div class="total-geral"
+            id="totalGeral">
+                R$ 0,00
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button class="btn-add"
+            onclick="adicionarLinha()">
+                + Adicionar
+            </button>
+
+            <button class="btn-remove"
+            onclick="removerLinha()">
+                − Remover
+            </button>
+
+            <button class="btn-clear"
+            onclick="limparEtapa1()">
+                Limpar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* PRODUTOS */
+
+const PRODUTOS = [
+
+    'Soja',
+    'Milho',
+    'Sorgo',
+    'Ração',
+    'Fertilizante',
+    'Semente',
+    'Quirela'
+];
+
+const LINHAS = 1;
+
+/* DATA */
+
+function atualizarData(){
+
+    const data = new Date();
+
+    const texto =
+    data.toLocaleDateString('pt-BR',{
+
+        weekday:'long',
+        day:'2-digit',
+        month:'long',
+        year:'numeric'
+    });
+
+    document.getElementById('dataAtual').innerHTML =
+    texto.charAt(0).toUpperCase() +
+    texto.slice(1);
+}
+
+/* CONTADORES */
+
+function atualizarContadores(){
+
+    const linhas =
+    document.querySelectorAll(
+    '#corpoTabela tr'
+    ).length;
+
+    document.getElementById(
+    'totalRegistros'
+    ).innerHTML = linhas;
+}
+
+/* CALCULAR */
+
+function calcular(){
+
+    let totalGeral = 0;
+
+    document.querySelectorAll(
+    '#corpoTabela tr'
+    ).forEach(tr => {
+
+        const peso =
+        parseFloat(
+        tr.querySelector('.peso')
+        .value.replace(',', '.')
+        ) || 0;
+
+        const valor =
+        parseFloat(
+        tr.querySelector('.valor')
+        .value.replace(',', '.')
+        ) || 0;
+
+        const total =
+        Number((peso * valor).toFixed(2));
+
+        tr.querySelector('.total').value =
+        total.toLocaleString('pt-BR',{
+
+            style:'currency',
+            currency:'BRL'
+        });
+
+        totalGeral += total;
+    });
+
+    document.getElementById(
+    'totalGeral'
+    ).innerHTML =
+
+    totalGeral.toLocaleString('pt-BR',{
+
+        style:'currency',
+        currency:'BRL'
+    });
+
+    salvarDados();
+
+    atualizarContadores();
+}
+
+/* ADICIONAR */
+
+function adicionarLinha(dados = null){
+
+    const tbody =
+    document.getElementById(
+    'corpoTabela'
+    );
+
+    const tr =
+    document.createElement('tr');
+
+    const dataValue =
+    dados?.data || '';
+
+    const produtoValue =
+    dados?.produto || '';
+
+    const municipioValue =
+    dados?.municipio || '';
+
+    const localValue =
+    dados?.local || '';
+
+    const pesoValue =
+    dados?.peso || '';
+
+    const valorValue =
+    dados?.valor || '';
+
+    let selectOptions =
+    '<option value="">Selecione</option>';
+
+    PRODUTOS.forEach(produto => {
+
+        const selected =
+        produto === produtoValue
+        ? 'selected'
+        : '';
+
+        selectOptions += `
+        <option value="${produto}" ${selected}>
+        ${produto}
+        </option>
+        `;
+    });
+
+    tr.innerHTML = `
+
+    <td>
+        <input type="date"
+        value="${dataValue}"
+        class="data-input">
+    </td>
+
+    <td class="produto-col">
+        <select class="produto-select">
+            ${selectOptions}
+        </select>
+    </td>
+
+    <td>
+        <input type="text"
+        placeholder="Município"
+        value="${municipioValue}"
+        class="municipio-input">
+    </td>
+
+    <td class="local-col">
+        <input type="text"
+        placeholder="Local"
+        value="${localValue}"
+        class="local-input">
+    </td>
+
+    <td>
+        <input type="text"
+        class="peso"
+        inputmode="decimal"
+        placeholder="0,00"
+        value="${pesoValue}">
+    </td>
+
+    <td>
+        <input type="text"
+        class="valor"
+        inputmode="decimal"
+        placeholder="0,00"
+        value="${valorValue}">
+    </td>
+
+    <td>
+        <input type="text"
+        class="total"
+        readonly
+        value="R$ 0,00">
+    </td>
+
+    `;
+
+    tbody.appendChild(tr);
+
+    calcular();
+}
+
+/* REMOVER */
+
+function removerLinha(){
+
+    const linhas =
+    document.querySelectorAll(
+    '#corpoTabela tr'
+    );
+
+    if(linhas.length > 1){
+
+        linhas[
+        linhas.length - 1
+        ].remove();
+
+        calcular();
+
+    }else{
+
+        alert(
+        'É necessário manter uma linha.'
+        );
+    }
+}
+
+/* LIMPAR 2 ETAPAS */
+
+let confirmarLimpeza = false;
+
+function limparEtapa1(){
+
+    const botao =
+    document.querySelector('.btn-clear');
+
+    if(!confirmarLimpeza){
+
+        confirmarLimpeza = true;
+
+        botao.innerHTML =
+        'Confirmar';
+
+        botao.style.background =
+        'linear-gradient(135deg,#ef4444,#dc2626)';
+
+        setTimeout(() => {
+
+            confirmarLimpeza = false;
+
+            botao.innerHTML =
+            'Limpar';
+
+            botao.style.background =
+            'linear-gradient(135deg,#475569,#334155)';
+
+        }, 5000);
+
+        return;
+    }
+
+    limparTudo();
+}
+
+function limparTudo(){
+
+    document.getElementById(
+    'corpoTabela'
+    ).innerHTML = '';
+
+    localStorage.removeItem(
+    'controleFrete'
+    );
+
+    adicionarLinha();
+
+    calcular();
+
+    confirmarLimpeza = false;
+
+    const botao =
+    document.querySelector('.btn-clear');
+
+    botao.innerHTML = 'Limpar';
+
+    botao.style.background =
+    'linear-gradient(135deg,#475569,#334155)';
+}
+
+/* SALVAR */
+
+function salvarDados(){
+
+    const dados = [];
+
+    document.querySelectorAll(
+    '#corpoTabela tr'
+    ).forEach(tr => {
+
+        dados.push({
+
+            data:
+            tr.querySelector('.data-input').value,
+
+            produto:
+            tr.querySelector('.produto-select').value,
+
+            municipio:
+            tr.querySelector('.municipio-input').value,
+
+            local:
+            tr.querySelector('.local-input').value,
+
+            peso:
+            tr.querySelector('.peso').value,
+
+            valor:
+            tr.querySelector('.valor').value
+        });
+    });
+
+    localStorage.setItem(
+    'controleFrete',
+    JSON.stringify(dados)
+    );
+}
+
+/* CARREGAR */
+
+function carregarDados(){
+
+    const dadosSalvos =
+    localStorage.getItem(
+    'controleFrete'
+    );
+
+    if(dadosSalvos){
+
+        let dados = [];
+
+        try{
+
+            dados =
+            JSON.parse(dadosSalvos);
+
+        }catch{
+
+            localStorage.removeItem(
+            'controleFrete'
+            );
+        }
+
+        if(
+            dados &&
+            dados.length > 0
+        ){
+
+            dados.forEach(item => {
+
+                adicionarLinha(item);
+            });
+
+            return;
+        }
+    }
+
+    adicionarLinha();
+}
+
+/* EVENTOS */
+
+document.addEventListener(
+'DOMContentLoaded', () => {
+
+    atualizarData();
+
+    carregarDados();
+
+    document.getElementById(
+    'corpoTabela'
+    )
+
+    .addEventListener(
+    'input', (e) => {
+
+        const target = e.target;
+
+        if(
+
+            target.classList.contains('peso')
+            ||
+
+            target.classList.contains('valor')
+
+        ){
+
+            let valor =
+            target.value
+
+            .replace(/[^\d,]/g,'')
+
+            .replace(/,+/g, ',');
+
+            const partes =
+            valor.split(',');
+
+            if(partes.length > 2){
+
+                valor =
+                partes[0] +
+                ',' +
+                partes[1];
+            }
+
+            target.value = valor;
+
+            calcular();
+        }
+
+        salvarDados();
+    });
+
+});
+
+</script>
+
+</body>
+</html>
